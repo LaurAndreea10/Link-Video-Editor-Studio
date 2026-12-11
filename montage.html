@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montage · Link Video Editor Studio</title>
+  <link rel="stylesheet" href="./assets/montage.css">
+</head>
+<body>
+  <a class="skip" href="#workspace" data-text="skip"></a>
+  <header>
+    <div><a href="./index.html" data-text="back"></a><h1 data-text="title"></h1></div>
+    <label><span data-text="language"></span>
+      <select id="language"><option value="ro">Română</option><option value="en">English</option></select>
+    </label>
+  </header>
+  <main id="workspace">
+    <section class="preview" aria-labelledby="preview-title">
+      <h2 id="preview-title" data-text="preview"></h2>
+      <div class="screen"><canvas id="canvas" width="540" height="960" role="img"></canvas></div>
+      <div class="row">
+        <button id="play" data-text="play"></button>
+        <button id="previous-frame" type="button" aria-label="−1 frame">−1f</button>
+        <button id="next-frame" type="button" aria-label="+1 frame">+1f</button>
+        <output id="timecode"></output>
+      </div>
+      <label class="stack"><span data-text="position"></span><input id="seek" type="range" min="0" max="0" step="0.001" value="0"></label>
+      <p id="status" role="status"></p>
+    </section>
+    <div class="panels">
+      <section>
+        <h2 data-text="projects"></h2>
+        <div class="row">
+          <label class="stack"><span data-text="projects"></span><input id="project-search" type="search" data-placeholder="findProject"><select id="projects"></select></label>
+          <label class="stack"><span data-text="name"></span><input id="project-name" maxlength="100"></label>
+        </div>
+        <div class="row">
+          <button id="new" data-text="new"></button><button id="archive" data-text="archive"></button>
+          <button id="backup" data-text="backup"></button><label class="file"><span data-text="importProject"></span><input id="import-project" type="file" accept=".json,application/json"></label>
+          <button id="version" data-text="version"></button>
+          <label class="stack"><span data-text="versions"></span><select id="versions"></select></label>
+          <button id="restore" data-text="restore"></button>
+        </div>
+      </section>
+      <section>
+        <h2 data-text="media"></h2>
+        <div class="row">
+          <label class="file"><span data-text="addMedia"></span><input type="file" id="media" multiple accept="video/*,image/*,audio/*"></label>
+          <label><span data-text="captureSize"></span> <select id="capture-size"><option value="1920x1080">1920 × 1080</option><option value="720x1280">720 × 1280</option></select></label>
+          <button id="capture" data-text="capture"></button><button id="stop-capture" data-text="stopCapture" disabled></button>
+        </div>
+        <div class="row"><label class="stack"><span data-text="mediaLink"></span><input id="media-url" type="url" placeholder="https://"></label><button id="load-media-url" data-text="loadMediaLink"></button></div>
+        <ul id="media-list"></ul><div id="capture-plan"></div>
+      </section>
+      <section>
+        <h2 data-text="timeline"></h2>
+        <div class="row">
+          <select id="variant" aria-label="Variant"></select>
+          <button id="duplicate" data-text="duplicate"></button><button id="short15">15 s</button><button id="short30">30 s</button>
+          <button id="split" data-text="split"></button><button id="join" data-text="join"></button>
+          <label><span data-text="zoom"></span> <input id="zoom" type="range" min="1" max="5" value="1"></label>
+        </div>
+        <div id="timeline" class="timeline" tabindex="0"></div>
+        <div id="segments"></div><details id="comparison"></details>
+      </section>
+      <section>
+        <h2 data-text="captions"></h2>
+        <div class="row">
+          <label><span data-text="captionLanguage"></span> <select id="caption-language"><option>ro</option><option>en</option><option>es</option><option>fr</option></select></label>
+          <button id="add-caption" data-text="addCaption"></button>
+          <label class="file"><span data-text="importCaptions"></span><input id="import-captions" type="file" accept=".srt,.vtt,text/plain,text/vtt"></label>
+          <button id="download-captions" data-text="downloadCaptions"></button>
+          <button id="transcribe" data-text="transcribe"></button>
+          <label><span data-text="translateTo"></span> <select id="translate-to"><option>ro</option><option>en</option><option>es</option><option>fr</option></select></label>
+          <button id="translate" data-text="translate"></button>
+        </div>
+        <div id="cues"></div>
+      </section>
+      <section>
+        <h2 data-text="review"></h2>
+        <div class="row"><input id="note" maxlength="300"><button id="add-note" data-text="addNote"></button></div>
+        <ul id="notes"></ul>
+        <div id="checks"></div><button id="review-export" data-text="reviewExport"></button>
+      </section>
+      <section>
+        <h2 data-text="finish"></h2>
+        <div id="settings"></div><div class="row"><button id="save-brand" data-text="saveBrand"></button><button id="apply-brand" data-text="applyBrand"></button></div>
+        <div class="row">
+          <button id="cover" data-text="cover"></button><button id="export" data-text="export"></button>
+          <button id="export-all" data-text="exportAll"></button><button id="cancel" data-text="cancel" disabled></button>
+          <progress id="progress" max="1" value="0" hidden></progress>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./assets/montage.js"></script>
+</body>
+</html>

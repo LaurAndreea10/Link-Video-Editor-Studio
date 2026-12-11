@@ -33,5 +33,6 @@ jobs:
           node --check assets/keyframes-shorts-addon.js
           node --check assets/video-navigation-addon.js
           node --check assets/render-shorts.mjs
+          for file in assets/montage*.js; do node --check "$file" || exit; done
           node --check scripts/run-plan.mjs
           node --check scripts/render-export.mjs

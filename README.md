@@ -5,6 +5,27 @@ A GitHub-native static studio that turns any public product URL into a **filmabl
 ## Live demo
 - GitHub Pages app: `https://laurandreea10.github.io/Link-Video-Editor-Studio/`
 
+## Montage workspace
+
+Open **Video montage** from Studio, or choose **Open plan in montage** to carry the
+selected Studio shot list into the capture checklist. Add local video, images and
+audio, then put the visual sources on the timeline. Media stays in the active
+browser session. After reopening a project or importing its JSON backup, relink
+the media files by selecting them again.
+
+Each variant has its own cuts, crop, titles, audio settings, subtitles and review
+notes. Timeline positions are montage time. Segment start and end fields are
+source time. The 15 s and 30 s commands create copies capped at those durations.
+
+Export runs in real time using the browser's recorder. Keep the tab visible and
+use **Cancel export** if needed. The ZIP contains the available MP4 or WebM, a PNG
+cover, text metadata and SRT for each edited caption language. Studio's separate
+Automation Pack remains available for local FFmpeg renders of its original Shorts
+plans. The montage workspace also supports SRT/VTT import, on-device transcription
+and translation on browsers that provide the required language models, and manual
+caption editing on other browsers. Verify the timing of automatically generated
+captions before publishing. Screen capture prompts the user to select a surface.
+
 ## What works today
 - Static app deployable on GitHub Pages
 - Preset library loaded from JSON
