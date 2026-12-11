@@ -297,7 +297,17 @@ if(typeof createAutomationPack === 'function'){
     const clip = getSelectedClip();
     if(!clip){ toast(t('noClip'),'err'); return; }
     const config = formatConfig();
+    let shortRunner;
+    try {
+      const response = await fetch('./assets/render-shorts.mjs');
+      if (!response.ok) throw new Error('Short export script unavailable');
+      shortRunner = await response.text();
+    } catch {
+      toast(state.lang === 'ro' ? 'Scriptul pentru shorts nu s-a încărcat.' : 'The shorts script could not be loaded.', 'err');
+      return;
+    }
     const zip = new JSZip();
+    zip.file('render-shorts.mjs', shortRunner);
     const basePayload = typeof buildStyleAwareExportPayloadAddon === 'function' ? buildStyleAwareExportPayloadAddon(clip, config) : { clip, config };
     zip.file('plan.json', JSON.stringify(basePayload, null, 2));
     zip.file('shorts.json', JSON.stringify(buildShortsExportAddon(clip), null, 2));
@@ -317,7 +327,16 @@ if(typeof createAutomationPack === 'function'){
       '- keyframes.json',
       '- github-workflows.json',
       '- captions.json (if available)',
-      '- *.srt (if available)'
+      '- *.srt (if available)',
+      '- render-shorts.mjs',
+      '',
+      '## Render shorts from a local video',
+      'Requires Node.js, FFmpeg and ffprobe on PATH.',
+      'Unzip the pack and run: node render-shorts.mjs "path/to/video.mp4" all',
+      'Replace all with a short number (starting at 1) to render just one.',
+      'For video links, use a local copy of the source. For page plans, record the demo first.',
+      'Each MP4 uses the selected aspect ratio with padding to preserve the whole frame.',
+      'Matching SRT files in output/ are clipped and rebased to the short timeline.'
     ].join('\n'));
     zip.file('runner.mjs', "import fs from 'fs';\nconst plan = JSON.parse(fs.readFileSync('./plan.json','utf8'));\nconst shorts = JSON.parse(fs.readFileSync('./shorts.json','utf8'));\nconst keyframes = JSON.parse(fs.readFileSync('./keyframes.json','utf8'));\nconsole.log(plan.clip?.title || plan);\nconsole.log(shorts.shorts?.length || 0, keyframes.keyframes?.length || 0);\n");
     const blob = await zip.generateAsync({ type: 'blob' });

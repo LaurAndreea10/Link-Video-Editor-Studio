@@ -67,8 +67,8 @@ function secondsToSrtTimeAddon(total){
 }
 
 function parseTimecodeRangeAddon(range){
-  const [startRaw,endRaw] = String(range || '00:00 – 00:03').split('–').map((x)=>x.trim());
-  const parsePart = (part)=>{
+  const [startRaw,endRaw] = String(range || '00:00 – 00:03').split(/\s*[-–—]\s*/).map((x)=>x.trim());
+  const parsePart = (part = '')=>{
     const items = part.split(':').map(Number);
     if(items.length===2) return items[0]*60 + items[1];
     if(items.length===3) return items[0]*3600 + items[1]*60 + items[2];

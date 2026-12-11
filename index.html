@@ -71,7 +71,7 @@
       <section class="workbench">
         <div class="panel pane"><div class="toolbar"><div><h3 id="scenesTitle">Scene generate</h3><p class="hint" id="scenesHint">Selectează o scenă pentru a vedea preview-ul, ritmul vizual și materialele generate.</p></div><div class="tabs" id="clipTabs"></div></div><div class="clip-list" id="clipList"></div></div>
         <div class="panel pane"><div class="toolbar"><div><h3 id="deliverablesTitle">Preview & deliverables</h3><p class="hint" id="deliverablesHint">Vezi rapid structura demo-ului, textele generate și exporturile gata de folosit.</p></div><div class="tabs"><button class="tab active" data-view="timeline">Timeline</button><button class="tab" data-view="shorts">Shorts</button><button class="tab" data-view="keyframes">Keyframes</button><button class="tab" data-view="translations">Translations</button><button class="tab" data-view="slides">Slides</button><button class="tab" data-view="descriptions">Descrieri</button><button class="tab" data-view="summary">Sumar</button><button class="tab" data-view="voiceover">Voice-over</button><button class="tab" data-view="export">Export</button></div></div>
-          <div id="previewWrap"><div class="preview-note" id="previewNote">Adaugă un proiect sau încarcă preseturile pentru a genera materialele.</div><iframe class="preview hidden" id="sitePreview" title="Site preview"></iframe><video class="preview-video hidden" id="videoPreview" controls playsinline></video></div>
+          <div id="previewWrap"><div class="preview-note" id="previewNote">Adaugă un proiect sau încarcă preseturile pentru a genera materialele.</div><iframe class="preview hidden" id="sitePreview" title="Site preview"></iframe><video class="preview-video hidden" id="videoPreview" controls playsinline preload="metadata"></video><p class="hint" id="videoNavigationStatus" role="status"></p></div>
           <div id="view-timeline" class="view-block"><div class="timeline" id="timeline"></div></div>
           <div id="view-shorts" class="view-block hidden"><div class="stack" id="shorts"></div></div>
           <div id="view-keyframes" class="view-block hidden"><div class="frame-grid" id="keyframes"></div></div>
@@ -100,5 +100,6 @@
   <script src="./assets/autosave-undo-addon.js"></script>
   <script src="./assets/onboarding-productivity-addon.js"></script>
   <script src="./assets/release-qa-addon.js"></script>
+  <script src="./assets/video-navigation-addon.js"></script>
 </body>
 </html>

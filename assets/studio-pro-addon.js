@@ -259,7 +259,7 @@ function studioRenderInspector(){
     <div class="studio-inspector-card">
       <h4>${state.lang==='ro'?'AI Variants':'AI Variants'}</h4>
       <div class="hook-variants">${(clip.hookVariants||[]).map((v,i)=>`<div class="variant-card"><strong>Hook ${i+1}</strong>${escapeHtml(v)}</div>`).join('') || `<div class="variant-card">${escapeHtml(clip.message||'')}</div>`}</div>
-      <div class="cta-variants">${(clip.ctaVariants||[]).map((v,i)=>`<div class="variant-card"><strong>CTA ${i+1}</strong>${escapeHtml(v)}</div>`).join('') || `<div class="variant-card">${escapeHtml((clip.translations||[])[0]?.cta || 'Watch the full version.')}</div>`}</div>
+      <div class="cta-variants">${Object.values(clip.ctaVariants || {}).flat().map((v,i)=>`<div class="variant-card"><strong>CTA ${i+1}</strong>${escapeHtml(v)}</div>`).join('') || `<div class="variant-card">${escapeHtml((clip.translations||[])[0]?.cta || 'Watch the full version.')}</div>`}</div>
     </div>
     <div class="sticky-note">${state.lang==='ro'?'Studio mode: 3 coloane active, drag & drop în timeline, inspector sticky, export center dedicat.':'Studio mode: 3 active columns, drag & drop timeline, sticky inspector, dedicated export center.'}</div>
   `;

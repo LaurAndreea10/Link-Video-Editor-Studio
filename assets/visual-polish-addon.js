@@ -1,9 +1,9 @@
 function createEmptyStateAddon(icon,title,body){return `<div class="empty-state micro-fade-up"><div class="empty-state-icon">${icon}</div><h4>${escapeHtml(title)}</h4><p>${escapeHtml(body)}</p></div>`;}
 function applyRevealStaggerAddon(id){const el=document.getElementById(id);if(el)el.classList.add('reveal-stagger');}
 
-const __origRenderSelectedClipVisualAddon = renderSelectedClip;
+const __origRenderSelectedClipPolishAddon = renderSelectedClip;
 renderSelectedClip = function(){
-  __origRenderSelectedClipVisualAddon();
+  __origRenderSelectedClipPolishAddon();
   const clip = getSelectedClip();
   const timeline = document.getElementById('timeline');
   const slides = document.getElementById('slides');
@@ -23,9 +23,9 @@ renderSelectedClip = function(){
   document.querySelectorAll('.clip-card,.shot,.slide,.short-card,.frame-card,.translation-card,.stat,.section,.tab').forEach((node)=>node.classList.add('micro-fade-up'));
 };
 
-const __origRenderClipListVisualAddon = renderClipList;
+const __origRenderClipListPolishAddon = renderClipList;
 renderClipList = function(){
-  __origRenderClipListVisualAddon();
+  __origRenderClipListPolishAddon();
   const clipList = document.getElementById('clipList');
   if(clipList && !state.clips.length){
     clipList.innerHTML = createEmptyStateAddon('✨', state.lang==='ro'?'Workspace curat':'Clean workspace', state.lang==='ro'?'Adaugă un URL, un video link sau un fișier pentru a construi primul demo product-grade.':'Add a URL, video link or file to build the first product-grade demo.');
