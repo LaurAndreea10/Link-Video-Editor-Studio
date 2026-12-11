@@ -37,7 +37,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p dist
-          cp index.html dist/index.html
+          cp index.html montage.html dist/
           cp manifest.webmanifest dist/manifest.webmanifest
           cp service-worker.js dist/service-worker.js
           cp README.md dist/README.md || true
