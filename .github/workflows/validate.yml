@@ -17,7 +17,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm install
@@ -32,5 +31,7 @@ jobs:
           node --check assets/export-style-addon.js
           node --check assets/captions-addon.js
           node --check assets/keyframes-shorts-addon.js
+          node --check assets/video-navigation-addon.js
+          node --check assets/render-shorts.mjs
           node --check scripts/run-plan.mjs
           node --check scripts/render-export.mjs
