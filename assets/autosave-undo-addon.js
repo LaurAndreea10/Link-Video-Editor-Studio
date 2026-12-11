@@ -43,8 +43,16 @@ function applySerializedClipAddon(serialized){
   const clip = typeof getSelectedClip === 'function' ? getSelectedClip() : null;
   const parsed = parseSerializedClipAddon(serialized);
   if(!clip || !parsed) return;
-  Object.assign(clip, JSON.parse(JSON.stringify(parsed)));
-  if(clip.aiPlanJson) clip.aiPlanJson.shots = clip.shots;
+  const restored = JSON.parse(JSON.stringify(parsed));
+  // Local object URLs belong to the current session and must survive an older snapshot.
+  if (clip.sourceMode === 'upload' && restored.sourceMode === 'upload') {
+    restored.sourceUrl = clip.sourceUrl;
+  }
+  Object.assign(clip, restored);
+  if (clip.aiPlanJson) {
+    clip.aiPlanJson.shots = clip.shots;
+    clip.aiPlanJson.shorts = clip.shorts;
+  }
   if(typeof renderAll === 'function') renderAll();
   if(typeof setActiveView === 'function') setActiveView('timeline');
 }
