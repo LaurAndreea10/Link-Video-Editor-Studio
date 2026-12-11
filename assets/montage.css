@@ -38,3 +38,6 @@ li{overflow-wrap:anywhere;margin:.35rem 0}
 .source-frame{display:block;max-width:100%;height:280px;border:1px solid var(--line);margin:.5rem 0;background:#111}
 table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.4rem}
 th,td{text-align:left;padding:.35rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row>*{min-width:0;max-width:100%}
+.file,.stack,.fields label{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.file input{width:100%}
