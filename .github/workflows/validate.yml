@@ -28,6 +28,7 @@ jobs:
         run: |
           node --check assets/premium.js
           node --check assets/style-addon.js
+          node --check assets/creative-director-addon.js
           node --check assets/export-style-addon.js
           node --check assets/captions-addon.js
           node --check assets/keyframes-shorts-addon.js
