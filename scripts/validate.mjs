@@ -8,6 +8,8 @@ const requiredFiles = [
   'assets/export-style-addon.js',
   'assets/captions-addon.js',
   'assets/keyframes-shorts-addon.js',
+  'assets/creative-director-addon.js',
+  'assets/creative-director.css',
   'manifest.webmanifest',
   'package.json'
 ];
@@ -22,6 +24,7 @@ for (const file of requiredFiles) {
 
 const html = fs.readFileSync('index.html', 'utf8');
 assert(html.includes('assets/keyframes-shorts-addon.js'), 'index.html must load keyframes-shorts-addon.js');
+assert(html.includes('assets/creative-director-addon.js'), 'index.html must load creative-director-addon.js');
 assert(html.includes('assets/captions-addon.js'), 'index.html must load captions-addon.js');
 assert(html.includes('assets/export-style-addon.js'), 'index.html must load export-style-addon.js');
 

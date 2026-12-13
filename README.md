@@ -26,6 +26,17 @@ and translation on browsers that provide the required language models, and manua
 caption editing on other browsers. Verify the timing of automatically generated
 captions before publishing. Screen capture prompts the user to select a surface.
 
+## Creative direction / Regie creativă
+
+Tab **🎬 Regie creativă** (`assets/creative-director-addon.js` + `assets/creative-director.css`):
+
+- **Sugestii de îmbunătățire** — analiză reală în browser a cadrelor (luminozitate, contrast, saturație, claritate, mișcare, tăieturi de scenă) și a sunetului (liniște, vârfuri, volum) pentru videoul atașat, plus reguli de ritm/poveste/format. Scor de calitate, corecții aplicabile dintr-un click și comandă FFmpeg combinată. În modul *AI real*, „Rafinează cu Claude” adaugă sugestii, accente și prompturi.
+- **Generare cadre** — cadre inteligente (cel mai clar cadru după fiecare tăietură), cadre grafice (hook, personaj, callout, CTA, thumbnail, storyboard) în 16:9 / 9:16 / 1:1, prompturi pentru generatoare de imagini, trimitere în Keyframes, ZIP.
+- **Accente pe personaje și situații** — distribuție cu culori și roluri, 8 situații (hook, dezvăluire, conflict, acțiune, emoție, detaliu, payoff, CTA), 7 efecte (zoom, spotlight, slow-mo, freeze, etichetă, inel, color pop), punct de focus pe cadru, previzualizare, accente automate, `accents.sh` pentru FFmpeg.
+- **Muzică free** — generator local de muzică originală (WAV, fără drepturi) potrivit pe durata clipului, detecție tempo/vârf pentru piese proprii, aliniere tăieturi pe beat, credit CC BY și linkuri către biblioteci gratuite.
+
+Pachetul de regie (ZIP) conține `creative-direction.json`, `grade.sh`, `accents.sh`, cadrele, muzica generată și `CREDITS.txt`.
+
 ## What works today
 - Static app deployable on GitHub Pages
 - Preset library loaded from JSON
